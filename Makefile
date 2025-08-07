@@ -1,47 +1,53 @@
+# **************************************************************************** #
+#                                                                              #
+#                                                         :::      ::::::::    #
+#    Makefile                                           :+:      :+:    :+:    #
+#                                                     +:+ +:+         +:+      #
+#    By: jgueon <jgueon@student.hive.fi>            +#+  +:+       +#+         #
+#                                                 +#+#+#+#+#+   +#+            #
+#    Created: 2025/08/07 19:57:01 by jgueon            #+#    #+#              #
+#    Updated: 2025/08/07 19:57:07 by jgueon           ###   ########.fr        #
+#                                                                              #
+# **************************************************************************** #
+
 NAME	:= pipex
-SRCS	:= srcs/pipex.c srcs/utils.c
-OBJ		:= ${SRCS:.c=.o}
-HEADER	:= -Iincludes
+
+SRCDIR	:= srcs
+INCDIR	:= includes
+LIBDIR	:= libft
+
+SRCS	:= $(SRCDIR)/pipex.c \
+		   $(SRCDIR)/utils.c
+
+OBJS	:= $(SRCS:.c=.o)
 
 CC		:= cc
 CFLAGS	:= -Wall -Wextra -Werror -g
+IFLAGS	:= -I$(INCDIR) -I$(LIBDIR)
+LFLAGS	:= -L$(LIBDIR) -lft
 
-.c.o:	%.o : %.c
-			@cc ${CFLAGS} ${HEADER} -c $< -o $(<:.c=.o)
+# ---------- rules ----------------------------------------------------------- #
 
-all:	${NAME}
+all: $(NAME)
 
-${NAME}: ${OBJS}
-			@echo "\033[33m----Compiling library----"
-			@make re -C ./libft
-			@$(CC) ${OBJS} -Llibft -lft -o ${NAME}
-			@echo "\033[32mPipex Compiled! ᕦ(\033[31m♥\033[32m_\033[31m♥\033[32m)ᕤ\n"
+$(NAME): $(OBJS)
+	@echo "\033[33m----Compiling library----\033[0m"
+	@$(MAKE) -C $(LIBDIR)
+	$(CC) $(OBJS) $(LFLAGS) -o $(NAME)
+	@echo "\033[32mPipex compiled! ᕦ(\033[31m♥\033[32m_\033[31m♥\033[32m)ᕤ\033[0m"
 
+%.o: %.c
+	$(CC) $(CFLAGS) $(IFLAGS) -c $< -o $@
 
 clean:
-		@make clean -C ./libft
-		@rm -f ${OBJS}
+	@$(MAKE) -C $(LIBDIR) clean
+	rm -f $(OBJS)
 
-fclean:	clean
-		@make fclean -C ./libft
-		@rm -f ${NAME}
-		@echo "\n\033[31mDeleting EVERYTHING! ⌐(ಠ۾ಠ)¬\n"
+fclean: clean
+	@$(MAKE) -C $(LIBDIR) fclean
+	rm -f $(NAME)
+	@echo "\n\033[31mDeleting EVERYTHING! ⌐(ಠ۾ಠ)¬\033[0m\n"
 
-re:			fclean all
+re: fclean all
 
-re_bonus:	fclean bonus
-
-party:
-					@printf "\033c"
-					@echo "\n\033[35m♪┏(・o･)┛♪"
-					@sleep 1
-					@printf "\033c"
-					@echo "\033[1;33m♪┗(・o･)┓♪"
-					@sleep 1
-					@printf "\033c"
-					@echo "\n\033[36m♪┏(・o･)┛♪"
-					@sleep 1
-					@printf "\033c"
-					@echo "\033[34m♪┗(・o･)┓♪\n"
-
-.PHONY: all clean fclean re re_bonus bonus party
+.PHONY: all clean fclean re

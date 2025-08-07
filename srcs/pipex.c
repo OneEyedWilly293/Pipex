@@ -6,7 +6,7 @@
 /*   By: jgueon <jgueon@student.hive.fi>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/05 22:45:33 by jgueon            #+#    #+#             */
-/*   Updated: 2025/08/06 21:21:30 by jgueon           ###   ########.fr       */
+/*   Updated: 2025/08/07 19:50:42 by jgueon           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,7 +14,7 @@
 
 /* Child process that run inside a fork, take the filein, put the output inside
  a pipe and then close with the exec function */
-void	child_process(char **argv, char **envp, int fd)
+void	child_process(char **argv, char **envp, int *fd)
 {
 	int	filein;
 
@@ -36,7 +36,7 @@ void	parent_process(char **argv, char **envp, int *fd)
 	fileout = open(argv[4], O_WRONLY | O_CREAT | O_TRUNC, 0777);
 	if (fileout == -1)
 		error();
-	dup2(fd2[0], STDIN_FILENO);
+	dup2(fd[0], STDIN_FILENO);
 	dup2(fileout, STDOUT_FILENO);
 	close(fd[1]);
 	execute(argv[3], envp);
