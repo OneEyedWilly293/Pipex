@@ -6,7 +6,7 @@
 #    By: jgueon <jgueon@student.hive.fi>            +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2025/08/07 19:57:01 by jgueon            #+#    #+#              #
-#    Updated: 2025/08/07 19:57:07 by jgueon           ###   ########.fr        #
+#    Updated: 2025/08/08 10:56:10 by jgueon           ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -17,7 +17,8 @@ INCDIR	:= includes
 LIBDIR	:= libft
 
 SRCS	:= $(SRCDIR)/pipex.c \
-		   $(SRCDIR)/utils.c
+		   $(SRCDIR)/utils.c \
+		   $(SRCDIR)/utils_2.c
 
 OBJS	:= $(SRCS:.c=.o)
 
