@@ -21,6 +21,7 @@
 # include "../libft/libft.h"
 # include <errno.h>
 
+// try organize comments for reader to follow logic etc
 // Function declarations from utils.c
 char	*find_path(char *cmd, char **envp);
 void	error(void);
