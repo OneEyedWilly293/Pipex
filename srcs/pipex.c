@@ -6,12 +6,20 @@
 /*   By: jgueon <jgueon@student.hive.fi>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/05 22:45:33 by jgueon            #+#    #+#             */
-/*   Updated: 2025/08/08 14:24:46 by jgueon           ###   ########.fr       */
+/*   Updated: 2025/08/10 22:00:15 by jgueon           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../includes/pipex.h"
 
+/**
+ * @brief Sets up the child process to read from the input file and write
+ * to the pipe.
+ *
+ * @param argv Command line arguments.
+ * @param envp Environment variables.
+ * @param fd Pipe file descriptors.
+ */
 static void	child_process(char **argv, char **envp, int *fd)
 {
 	int	filein;
@@ -30,6 +38,14 @@ static void	child_process(char **argv, char **envp, int *fd)
 	execute(argv[2], envp);
 }
 
+/**
+ * @brief Sets up the parent process to read from the pipe and write to the
+ * output file.
+ *
+ * @param argv Command line arguments.
+ * @param envp Environment variables.
+ * @param fd Pipe file descriptors.
+ */
 static void	parent_process(char **argv, char **envp, int *fd)
 {
 	int	fileout;
@@ -48,6 +64,12 @@ static void	parent_process(char **argv, char **envp, int *fd)
 	execute(argv[3], envp);
 }
 
+/**
+ * @brief Creates two child processes for pipex.
+ *
+ * @param pid1 Pointer to first child PID.
+ * @param pid2 Pointer to second child PID.
+ */
 static void	create_pipes(pid_t *pid1, pid_t *pid2)
 {
 	*pid1 = fork();
@@ -60,6 +82,11 @@ static void	create_pipes(pid_t *pid1, pid_t *pid2)
 		error();
 }
 
+/**
+ * @brief Closes pipe file descriptors and waits for child processes to finish.
+ *
+ * @param fd Pipe file descriptors.
+ */
 static void	close_and_wait(int *fd)
 {
 	int	status;
@@ -76,6 +103,15 @@ static void	close_and_wait(int *fd)
 	exit(exit_code);
 }
 
+/**
+ * @brief Entry point for the pipex program. Sets up pipes, forks, and runs
+ * commands.
+ *
+ * @param argc Number of command line arguments.
+ * @param argv Command line arguments.
+ * @param envp Environment variables.
+ * @return Exit code (int).
+ */
 int	main(int argc, char **argv, char **envp)
 {
 	int		fd[2];
