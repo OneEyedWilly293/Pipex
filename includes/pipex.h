@@ -6,7 +6,7 @@
 /*   By: jgueon <jgueon@student.hive.fi>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/05 22:44:54 by jgueon            #+#    #+#             */
-/*   Updated: 2025/08/10 21:20:41 by jgueon           ###   ########.fr       */
+/*   Updated: 2025/08/10 22:11:41 by jgueon           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -21,7 +21,6 @@
 # include "../libft/libft.h"
 # include <errno.h>
 
-// try organize comments for reader to follow logic etc
 // Function declarations from utils.c
 char	*find_path(char *cmd, char **envp);
 void	error(void);
