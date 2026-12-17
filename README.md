@@ -2,6 +2,8 @@
 
 Recreates a shell pipeline in C. A Hive Helsinki (42 network) project.
 
+![Demo: pipex gives the same output as the bash pipeline, then handles a missing file and an unknown command](docs/demo.gif)
+
 ```bash
 ./pipex infile "cmd1" "cmd2" outfile
 ```
