@@ -29,11 +29,9 @@
  */
 char	*ft_strrchr(const char *s, int c)
 {
-	const char	*last_occurrence;
 	char		ch;
 	int			i;
 
-	last_occurrence = NULL;
 	ch = (char)c;
 	i = 0;
 	while (s[i])
